@@ -115,11 +115,60 @@ nav a:hover{color:#38bdf8}
 }
 .menu-toggle:hover{border-color:#38bdf8;color:#38bdf8}
 
-/* ===== 2. القسم الرئيسي ===== */
-.hero{background:radial-gradient(circle at top right,#0284c7,#0f172a 70%);color:#fff;text-align:center;padding:85px 20px;border-bottom:1px solid #1e293b}
-.badge{display:inline-block;background:rgba(56,189,248,0.15);color:#38bdf8;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:16px;border:1px solid rgba(56,189,248,0.3)}
-.hero h1{font-size:36px;font-weight:800;margin-bottom:14px;line-height:1.35}
-.hero p{max-width:680px;margin:0 auto 28px;color:#cbd5e1;font-size:16px}
+/* ===== 2. القسم الرئيسي مع الصورة والنبذة ===== */
+.hero{
+  background:radial-gradient(circle at top right,#0284c7,#0f172a 70%);
+  color:#fff;
+  text-align:center;
+  padding:55px 20px 75px;
+  border-bottom:1px solid #1e293b;
+}
+.hero-avatar-wrap{
+  width:136px;
+  height:136px;
+  margin:0 auto 18px;
+  border-radius:50%;
+  padding:4px;
+  background:linear-gradient(135deg,#38bdf8,#0284c7);
+  box-shadow:0 12px 30px rgba(2,132,199,0.35);
+  position:relative;
+}
+.hero-avatar{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:center top;
+  background:#0f172a;
+  border:3px solid #0f172a;
+  display:block;
+}
+.hero-avatar-fallback{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:#0f172a;
+  color:#38bdf8;
+  font-size:44px;
+  font-weight:800;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  border:3px solid #0f172a;
+}
+
+.badge{display:inline-block;background:rgba(56,189,248,0.15);color:#38bdf8;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:14px;border:1px solid rgba(56,189,248,0.3)}
+.hero h1{font-size:34px;font-weight:800;margin-bottom:12px;line-height:1.35}
+.hero-bio{
+  max-width:660px;
+  margin:0 auto 26px;
+  color:#e2e8f0;
+  font-size:16px;
+  background:rgba(15,23,42,0.45);
+  border:1px solid rgba(56,189,248,0.2);
+  padding:16px 20px;
+  border-radius:16px;
+}
 .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .hero .btn-primary{background:#38bdf8;color:#0f172a !important;padding:12px 26px;font-size:15px}
 .hero .btn-primary:hover{background:#7dd3fc}
@@ -355,7 +404,10 @@ footer{
   }
   nav ul.active{display:flex}
   nav ul li a{display:block;padding:8px 12px;border-radius:8px;background:#0f172a}
+  .hero{padding:45px 16px 65px}
+  .hero-avatar-wrap{width:118px;height:118px}
   .hero h1{font-size:26px}
+  .hero-bio{font-size:14.5px;padding:14px 16px}
   .about-intro{grid-template-columns:1fr;padding:20px}
   .footer-bottom{white-space:normal;line-height:1.7}
 }
@@ -392,12 +444,19 @@ footer{
   </div>
 </header>
 
-<!-- ===== 2. القسم الرئيسي ===== -->
+<!-- ===== 2. القسم الرئيسي (الصورة الشخصية + النبذة تحت الهيدر) ===== -->
 <main>
   <section class="hero" style="max-width:100%">
+    <div class="hero-avatar-wrap">
+      <img src="profile.png" alt="الصورة الشخصية لمحمد الطيب" class="hero-avatar" onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';">
+      <div id="avatarFallback" class="hero-avatar-fallback">م</div>
+    </div>
+
     <span class="badge">💻 Front-End Developer & Web Systems Builder</span>
-    <h1>أهلاً بك، أنا محمد الطيب<br>أحوّل أفكارك إلى مواقع وأنظمة ويب ذكية</h1>
-    <p>مطور واجهات أمامية وأنظمة إدارة متكاملة. أساعد الشركات، المؤسسات التعليمية، وأصحاب المشاريع على بناء حضور رقمي احترافي وأنظمة عمل سريعة وسهلة الاستخدام.</p>
+    <h1>محمد الطيب حمد</h1>
+    <p class="hero-bio">
+      مطور واجهات أمامية وأنظمة ويب، وطالب تقنية معلومات (IT) بكلية الفجر للعلوم والتكنولوجيا. أحوّل الأفكار إلى مواقع تعريفية، منصات تعليمية، متاجر إلكترونية، وأنظمة إدارة وتطبيقات عملية بواجهات حديثة وتجربة مستخدم سلسة.
+    </p>
     <div class="hero-btns">
       <a href="#projects" class="btn btn-primary">استكشف أعمالي</a>
       <a href="#contact" class="btn btn-outline">تواصل عبر واتساب</a>
