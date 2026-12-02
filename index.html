@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محمد الطيب | مطور واجهات أمامية وأنظمة ويب متكاملة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:#0f172a;color:#f8fafc;line-height:1.8;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* ===== 1. الهيدر الاحترافي مع اللوقو ===== */
+header{
+  background:rgba(15,23,42,0.94);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  padding:11px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  border-bottom:1px solid rgba(56,189,248,0.16);
+  gap:10px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
+  transition:0.3s;
+}
+.brand:hover .brand-mark{
+  transform:scale(1.05);
+  box-shadow:0 0 18px rgba(56,189,248,0.45);
+}
+
+.brand-mark{
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  background:linear-gradient(135deg,#0284c7 0%,#0f172a 100%);
+  border:1px solid rgba(56,189,248,0.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 4px 12px rgba(2,132,199,0.25);
+  transition:0.3s;
+  flex-shrink:0;
+}
+.brand-mark svg{
+  width:22px;
+  height:22px;
+}
+
+.brand-text{
+  display:flex;
+  align-items:baseline;
+  gap:3px;
+  font-size:19px;
+  font-weight:800;
+  color:#f8fafc;
+  white-space:nowrap;
+  letter-spacing:-0.2px;
+}
+.brand-text .dev-tag{
+  color:#38bdf8;
+  font-size:15px;
+  font-weight:800;
+}
+
+nav ul{display:flex;gap:24px;list-style:none}
+nav a{font-weight:600;color:#cbd5e1;font-size:15px;transition:0.3s;white-space:nowrap}
+nav a:hover{color:#38bdf8}
+
+.header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.btn{
+  background:linear-gradient(135deg,#0284c7,#0369a1);
+  color:#fff !important;
+  padding:9px 18px;
+  border-radius:10px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:none;
+  cursor:pointer;
+  font-weight:700;
+  font-size:14px;
+  transition:0.3s;
+  font-family:inherit;
+  white-space:nowrap;
+  box-shadow:0 4px 12px rgba(2,132,199,0.25);
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(2,132,199,0.4)}
+
+.menu-toggle{
+  display:none;
+  background:#1e293b;
+  border:1px solid #334155;
+  color:#f8fafc;
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  font-size:19px;
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+  transition:0.3s;
+  flex-shrink:0;
+}
+.menu-toggle:hover{border-color:#38bdf8;color:#38bdf8}
+
+/* ===== 2. القسم الرئيسي ===== */
+.hero{background:radial-gradient(circle at top right,#0284c7,#0f172a 70%);color:#fff;text-align:center;padding:85px 20px;border-bottom:1px solid #1e293b}
+.badge{display:inline-block;background:rgba(56,189,248,0.15);color:#38bdf8;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:16px;border:1px solid rgba(56,189,248,0.3)}
+.hero h1{font-size:36px;font-weight:800;margin-bottom:14px;line-height:1.35}
+.hero p{max-width:680px;margin:0 auto 28px;color:#cbd5e1;font-size:16px}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero .btn-primary{background:#38bdf8;color:#0f172a !important;padding:12px 26px;font-size:15px}
+.hero .btn-primary:hover{background:#7dd3fc}
+.hero .btn-outline{background:transparent;border:2px solid #38bdf8;color:#38bdf8 !important;padding:10px 24px;font-size:15px}
+.hero .btn-outline:hover{background:rgba(56,189,248,0.1)}
+
+/* ===== الأقسام العامة ===== */
+section{max-width:1150px;margin:0 auto;padding:65px 20px}
+section h2{text-align:center;font-size:28px;font-weight:800;margin-bottom:8px;color:#38bdf8}
+.sub{text-align:center;color:#94a3b8;margin-bottom:35px;font-size:15px}
+
+/* ===== البطاقات ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card{background:#1e293b;padding:24px;border-radius:16px;border:1px solid #334155;transition:0.3s;display:flex;flex-direction:column;justify-content:space-between}
+.card:hover{transform:translateY(-6px);border-color:#38bdf8;box-shadow:0 12px 30px rgba(2,132,199,0.15)}
+.card-icon{font-size:32px;margin-bottom:14px;background:rgba(56,189,248,0.1);width:60px;height:60px;display:flex;align-items:center;justify-content:center;border-radius:14px}
+.card img{width:100%;height:175px;object-fit:cover;border-radius:12px;margin-bottom:16px;border:1px solid #334155}
+.card h3{margin-bottom:8px;font-size:19px;color:#f8fafc}
+.card p{color:#94a3b8;font-size:14px;margin-bottom:18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tag{background:#0f172a;color:#38bdf8;font-size:12px;padding:3px 10px;border-radius:6px;font-weight:600}
+.card-link{color:#38bdf8;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:none;border:none;font-family:inherit;font-size:15px}
+.card-link:hover{color:#7dd3fc}
+
+/* أزرار روابط المشاريع */
+.project-actions{display:flex;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid #334155}
+.project-btn{flex:1;text-align:center;padding:9px 12px;border-radius:8px;font-size:14px;font-weight:700;transition:0.3s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.project-btn.live{background:#0284c7;color:#fff}
+.project-btn.live:hover{background:#0369a1}
+.project-btn.code{background:#0f172a;color:#cbd5e1;border:1px solid #334155}
+.project-btn.code:hover{border-color:#38bdf8;color:#38bdf8}
+
+/* ===== قسم من أنا والمهارات الاحترافي ===== */
+.about-wrapper{display:flex;flex-direction:column;gap:28px}
+.about-intro{
+  background:linear-gradient(145deg,#1e293b,#0f172a);
+  border-radius:18px;
+  padding:30px;
+  border:1px solid #334155;
+  display:grid;
+  grid-template-columns:1fr 1.3fr;
+  gap:28px;
+  align-items:center;
+}
+.profile-card{
+  background:linear-gradient(135deg,#0284c7,#0f172a);
+  padding:28px 20px;
+  border-radius:16px;
+  text-align:center;
+  border:1px solid rgba(56,189,248,0.4);
+  box-shadow:0 10px 25px rgba(2,132,199,0.2);
+}
+.profile-avatar{
+  width:76px;
+  height:76px;
+  background:#0f172a;
+  color:#38bdf8;
+  font-size:32px;
+  font-weight:800;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 14px;
+  border:2px solid #38bdf8;
+}
+.profile-card h4{font-size:22px;margin-bottom:6px;color:#fff}
+.profile-card p{color:#e2e8f0;font-size:14px;line-height:1.6}
+.about-text h3{font-size:23px;margin-bottom:12px;color:#f8fafc}
+.about-text p{color:#cbd5e1;margin-bottom:16px;font-size:15px}
+.about-text ul{list-style:none}
+.about-text li{margin-bottom:10px;color:#e2e8f0;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
+
+/* شبكة المهارات ولغات البرمجة المصنفة */
+.skills-section-title{font-size:22px;font-weight:800;color:#f8fafc;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.skills-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.skill-category-card{
+  background:#1e293b;
+  border:1px solid #334155;
+  border-radius:16px;
+  padding:22px;
+  transition:0.3s;
+}
+.skill-category-card:hover{border-color:#38bdf8;transform:translateY(-4px)}
+.cat-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid #334155}
+.cat-icon{background:rgba(56,189,248,0.12);color:#38bdf8;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.cat-header h4{font-size:17px;color:#f8fafc;font-weight:700}
+
+.skill-tags-list{display:flex;flex-wrap:wrap;gap:10px}
+.tech-badge{
+  background:#0f172a;
+  border:1px solid #334155;
+  color:#e2e8f0;
+  padding:7px 14px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:0.25s;
+}
+.tech-badge:hover{border-color:#38bdf8;color:#38bdf8;background:rgba(56,189,248,0.08)}
+.tech-dot{width:8px;height:8px;border-radius:50%;background:#38bdf8}
+
+/* ===== نموذج التواصل ===== */
+form{background:#1e293b;padding:28px;border-radius:18px;max-width:650px;margin:0 auto;border:1px solid #334155}
+label{display:block;font-weight:700;margin:14px 0 6px;color:#e2e8f0;font-size:14px}
+input,textarea,select{width:100%;padding:12px 14px;border:1px solid #334155;background:#0f172a;color:#fff;border-radius:10px;font-family:inherit;font-size:15px;transition:0.3s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#38bdf8}
+textarea{height:120px;resize:vertical}
+form .btn{width:100%;margin-top:20px;font-size:16px;background:#25d366;color:#0f172a !important;padding:12px}
+form .btn:hover{background:#22c55e}
+
+/* ===== 7. الفوتر الاحترافي ===== */
+footer{
+  background:linear-gradient(180deg,#080f20 0%,#020617 100%);
+  color:#94a3b8;
+  padding:42px 20px 28px;
+  margin-top:50px;
+  border-top:1px solid rgba(56,189,248,0.2);
+}
+.footer-container{
+  max-width:1100px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:20px;
+}
+.footer-brand{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+.footer-icon-badge{
+  width:52px;
+  height:52px;
+  border-radius:15px;
+  background:linear-gradient(135deg,rgba(2,132,199,0.25),rgba(15,23,42,0.95));
+  border:1px solid rgba(56,189,248,0.45);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 24px rgba(2,132,199,0.2);
+}
+.footer-icon-badge svg{
+  width:28px;
+  height:28px;
+}
+.footer-brand b{color:#f8fafc;font-size:20px;font-weight:800}
+.footer-brand span.sub-role{font-size:13px;color:#94a3b8;max-width:460px}
+
+.footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+}
+.footer-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:#1e293b;
+  border:1px solid #334155;
+  color:#e2e8f0;
+  padding:8px 16px;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:700;
+  transition:0.3s;
+}
+.footer-pill:hover{
+  border-color:#38bdf8;
+  color:#38bdf8;
+  transform:translateY(-2px);
+  background:rgba(56,189,248,0.08);
+}
+.footer-pill svg{width:17px;height:17px;flex-shrink:0}
+
+.footer-whatsapp-box{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:rgba(37,211,102,0.1);
+  border:1px solid rgba(37,211,102,0.35);
+  color:#dcfce7;
+  padding:8px 18px;
+  border-radius:30px;
+  font-size:14px;
+  font-weight:700;
+  transition:0.3s;
+}
+.footer-whatsapp-box:hover{
+  background:rgba(37,211,102,0.18);
+  border-color:#25d366;
+}
+.footer-whatsapp-box svg{width:18px;height:18px;color:#25d366;flex-shrink:0}
+
+.footer-bottom{
+  width:100%;
+  padding-top:18px;
+  border-top:1px solid rgba(51,65,85,0.6);
+  font-size:13px;
+  color:#64748b;
+  white-space:nowrap;
+}
+
+/* ===== التجاوب مع الهواتف ===== */
+@media(max-width:768px){
+  header{padding:11px 3.5%}
+  .brand{gap:7px}
+  .brand-mark{width:33px;height:33px;border-radius:9px}
+  .brand-mark svg{width:19px;height:19px}
+  .brand-text{font-size:16px}
+  .brand-text .dev-tag{font-size:13px}
+  .btn.header-cta{padding:7px 11px;font-size:12px;border-radius:8px}
+  .menu-toggle{display:flex;width:36px;height:36px;font-size:18px}
+  nav ul{
+    display:none;
+    flex-direction:column;
+    position:absolute;
+    top:62px;
+    right:0;
+    width:100%;
+    background:#1e293b;
+    padding:16px 20px;
+    border-bottom:1px solid #334155;
+    box-shadow:0 15px 30px rgba(0,0,0,0.4);
+    gap:12px;
+  }
+  nav ul.active{display:flex}
+  nav ul li a{display:block;padding:8px 12px;border-radius:8px;background:#0f172a}
+  .hero h1{font-size:26px}
+  .about-intro{grid-template-columns:1fr;padding:20px}
+  .footer-bottom{white-space:normal;line-height:1.7}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 1. الهيدر ===== -->
+<header>
+  <a href="#" class="brand" aria-label="محمد الطيب - الرئيسية">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 7L3.5 12L8 17" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M16 7L20.5 12L16 17" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="12" cy="12" r="2.6" fill="#f8fafc"/>
+      </svg>
+    </span>
+    <span class="brand-text">محمد الطيب<span class="dev-tag">.dev</span></span>
+  </a>
+
+  <nav>
+    <ul id="nav-list">
+      <li><a href="#" onclick="closeMenu()">الرئيسية</a></li>
+      <li><a href="#services" onclick="closeMenu()">خدماتي</a></li>
+      <li><a href="#projects" onclick="closeMenu()">أعمالي</a></li>
+      <li><a href="#about" onclick="closeMenu()">من أنا ومهاراتي</a></li>
+      <li><a href="#contact" onclick="closeMenu()">تواصل معي</a></li>
+    </ul>
+  </nav>
+
+  <div class="header-actions">
+    <a href="#contact" class="btn header-cta">اطلب مشروعك</a>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="القائمة">☰</button>
+  </div>
+</header>
+
+<!-- ===== 2. القسم الرئيسي ===== -->
+<main>
+  <section class="hero" style="max-width:100%">
+    <span class="badge">💻 Front-End Developer & Web Systems Builder</span>
+    <h1>أهلاً بك، أنا محمد الطيب<br>أحوّل أفكارك إلى مواقع وأنظمة ويب ذكية</h1>
+    <p>مطور واجهات أمامية وأنظمة إدارة متكاملة. أساعد الشركات، المؤسسات التعليمية، وأصحاب المشاريع على بناء حضور رقمي احترافي وأنظمة عمل سريعة وسهلة الاستخدام.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">استكشف أعمالي</a>
+      <a href="#contact" class="btn btn-outline">تواصل عبر واتساب</a>
+    </div>
+  </section>
+
+  <!-- ===== 3. خدماتي ===== -->
+  <section id="services">
+    <h2>خدماتي البرمجية</h2>
+    <p class="sub">حلول تقنية مصممة خصيصاً لتطوير أعمالك وزيادة إنتاجيتك</p>
+    <div class="cards">
+      <div class="card">
+        <div>
+          <div class="card-icon">🎨</div>
+          <h3>تصميم وتطوير المواقع التعريفية</h3>
+          <p>بناء مواقع عصرية متجاوبة مع جميع الشاشات باللغة العربية (RTL) وبأداء فائق السرعة يعكس هوية مشروعك باحترافية.</p>
+        </div>
+        <button class="card-link" onclick="selectService('تصميم موقع تعريفي / صفحة هبوط')">اطلب الخدمة الآن ←</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-icon">⚙️</div>
+          <h3>تطوير أنظمة الإدارة ونقاط البيع</h3>
+          <p>برمجة أنظمة إدارة مخصصة (صيدليات، مدارس، جامعات، ومخازن) تعمل على الشبكة المحلية أو السحابة مع تقارير دقيقة.</p>
+        </div>
+        <button class="card-link" onclick="selectService('نظام إدارة / نقاط بيع (POS)')">اطلب الخدمة الآن ←</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-icon">🚀</div>
+          <h3>تطوير المتاجر وتطبيقات الويب التفاعلية</h3>
+          <p>بناء متاجر إلكترونية، منصات تعليمية، وأدوات ويب حديثة بواجهات سلسة وأنظمة إدارة رصيد ومحافظ وتجربة مستخدم متكاملة.</p>
+        </div>
+        <button class="card-link" onclick="selectService('تطوير متجر إلكتروني / تطبيق ويب')">اطلب الخدمة الآن ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. أعمالي ===== -->
+  <section id="projects">
+    <h2>أبرز أعمالي ومشاريعي</h2>
+    <p class="sub">نماذج حقيقية من الأنظمة والمنصات والمتاجر والأدوات البرمجية التي قمت بتطويرها</p>
+    <div class="cards">
+
+      <!-- مشروع 1: منصة نواة Tech -->
+      <div class="card">
+        <div>
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="منصة نواة Tech">
+          <h3>منصة نواة Tech التعليمية</h3>
+          <p>منصة عربية تفاعلية لتعليم تطوير الواجهات الأمامية من الصفر، تضم مسارات تدريبية في HTML و CSS و JavaScript مع اختبارات وشهادات.</p>
+          <div class="tags">
+            <span class="tag">HTML5 / CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Learning Platform</span>
+          </div>
+        </div>
+        <div class="project-actions">
+          <a href="https://nawa-tech-qngcxta8.manus.space/login" target="_blank" class="project-btn live">دخول المنصة 🔗</a>
+          <a href="https://github.com/maltayab6969-netizen" target="_blank" class="project-btn code">GitHub</a>
+        </div>
+      </div>
+
+      <!-- مشروع 2: متجر Zone Store الإلكتروني -->
+      <div class="card">
+        <div>
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80" alt="متجر Zone Store الإلكتروني">
+          <h3>متجر Zone Store الإلكتروني</h3>
+          <p>متجر إلكتروني حديث يدعم إدارة المنتجات، الطلبات، ونظام المحفظة (Wallet) لتسهيل العمليات وإدارة الرصيد بواجهة تفاعلية سريعة.</p>
+          <div class="tags">
+            <span class="tag">E-Commerce</span>
+            <span class="tag">Wallet System</span>
+            <span class="tag">Web App</span>
+          </div>
+        </div>
+        <div class="project-actions">
+          <a href="https://zonecodestor-fp8389wq.manus.space/wallet" target="_blank" class="project-btn live">زيارة المتجر 🔗</a>
+          <a href="https://github.com/maltayab6969-netizen" target="_blank" class="project-btn code">GitHub</a>
+        </div>
+      </div>
+
+      <!-- مشروع 3: أكاديمية تطوير الويب -->
+      <div class="card">
+        <div>
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80" alt="أكاديمية تطوير الويب">
+          <h3>أكاديمية تطوير الويب</h3>
+          <p>منصة تعليمية تفاعلية متكاملة لتعلم تطوير الويب وبناء المشاريع البرمجية من الصفر وحتى الاحتراف بأسلوب عملي ومبسط.</p>
+          <div class="tags">
+            <span class="tag">Web Development</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">Interactive UI</span>
+          </div>
+        </div>
+        <div class="project-actions">
+          <a href="https://web-development-community.web.app" target="_blank" class="project-btn live">زيارة الأكاديمية 🔗</a>
+          <a href="https://github.com/maltayab6969-netizen" target="_blank" class="project-btn code">GitHub</a>
+        </div>
+      </div>
+
+      <!-- مشروع 4: نظام M Pharmacy -->
+      <div class="card">
+        <div>
+          <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=600&q=80" alt="نظام M Pharmacy">
+          <h3>نظام M Pharmacy لإدارة الصيدليات الحديثة</h3>
+          <p>نظام نقاط بيع (POS) وإدارة مخزون متكامل للصيدليات الحديثة، يتيح تتبع الأدوية، المبيعات، والتقارير المالية بدقة وسرعة عالية.</p>
+          <div class="tags">
+            <span class="tag">React</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Express</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </div>
+        <div class="project-actions">
+          <a href="https://m-pharmacy.vercel.app" target="_blank" class="project-btn live">معاينة النظام 🔗</a>
+          <a href="https://github.com/maltayab6969-netizen" target="_blank" class="project-btn code">GitHub</a>
+        </div>
+      </div>
+
+      <!-- مشروع 5: نظام الحضور للمدارس والجامعات -->
+      <div class="card">
+        <div>
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80" alt="نظام حضور المدارس والجامعات">
+          <h3>نظام الحضور الذكي للمدارس والجامعات</h3>
+          <p>نظام إدارة أكاديمي متكامل للمدارس والجامعات، يدعم تسجيل الحضور والانصراف الذكي، متابعة الطلاب، وإدارة الجداول والتقارير.</p>
+          <div class="tags">
+            <span class="tag">Web System</span>
+            <span class="tag">Attendance</span>
+            <span class="tag">Dashboard</span>
+          </div>
+        </div>
+        <div class="project-actions">
+          <a href="https://school-system-mu-gules.vercel.app/" target="_blank" class="project-btn live">معاينة النظام 🔗</a>
+          <a href="https://github.com/maltayab6969-netizen" target="_blank" class="project-btn code">GitHub</a>
+        </div>
+      </div>
+
+      <!-- مشروع 6: SnapBg -->
+      <div class="card">
+        <div>
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="أداة SnapBg">
+          <h3>أداة SnapBg لإزالة الخلفيات بالذكاء الاصطناعي</h3>
+          <p>تطبيق ويب ذكي لإزالة خلفيات الصور تلقائياً بدقة عالية وسرعة، مصمم لتسهيل تجهيز الصور للتصاميم والمتاجر الإلكترونية.</p>
+          <div class="tags">
+            <span class="tag">AI / Rembg</span>
+            <span class="tag">Web App</span>
+            <span class="tag">Python</span>
+          </div>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/maltayab6969-netizen" target="_blank" class="project-btn live">تجربة الأداة 🔗</a>
+          <a href="https://github.com/maltayab6969-netizen" target="_blank" class="project-btn code">GitHub</a>
+        </div>
+      </div>
+
+      <!-- مشروع 7: PDF Duo -->
+      <div class="card">
+        <div>
+          <img src="https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=600&q=80" alt="تطبيق PDF Duo">
+          <h3>تطبيق PDF Duo لتحويل المستندات</h3>
+          <p>أداة ويب عملية لتحويل المستندات إلى PDF وبالعكس بواجهة بسيطة وسريعة تدعم الاستخدام اليومي للملفات والمستندات.</p>
+          <div class="tags">
+            <span class="tag">Document Tools</span>
+            <span class="tag">PDF</span>
+            <span class="tag">Web</span>
+          </div>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/maltayab6969-netizen" target="_blank" class="project-btn live">تجربة التطبيق 🔗</a>
+          <a href="https://github.com/maltayab6969-netizen" target="_blank" class="project-btn code">GitHub</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 5. من أنا ومهاراتي الاحترافية ===== -->
+  <section id="about">
+    <h2>من أنا ومهاراتي التقنية</h2>
+    <p class="sub">شغف مستمر ببناء الحلول البرمجية وتبسيط التقنية بأحدث الأدوات</p>
+    
+    <div class="about-wrapper">
+      <!-- بطاقة التعريف -->
+      <div class="about-intro">
+        <div class="profile-card">
+          <div class="profile-avatar">م</div>
+          <h4>محمد الطيب حمد</h4>
+          <p>مطور واجهات أمامية وأنظمة ويب<br>طالب تقنية معلومات (IT) — كلية الفجر للعلوم والتكنولوجيا</p>
+        </div>
+        <div class="about-text">
+          <h3>أجمع بين التصميم الجذاب والبرمجة العملية</h3>
+          <p>أعمل كمطور واجهات أمامية ومستقل في مجال تطوير الويب، مع خبرة عملية في بناء أنظمة الإدارة المحلية والسحابية، المنصات التعليمية، المتاجر الإلكترونية، وأدوات الذكاء الاصطناعي.</p>
+          <ul>
+            <li>✅ التزام تام بمواعيد التسليم وجودة الكود البرمجي</li>
+            <li>✅ تصميمات متجاوبة تدعم اللغة العربية (RTL) بسلاسة تامة</li>
+            <li>✅ دعم فني مستمر وتدريب على استخدام النظام بعد التسليم</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- قسم المهارات ولغات البرمجة المصنف -->
+      <div>
+        <h3 class="skills-section-title">⚡ التقنيات ولغات البرمجة التي أتقنها</h3>
+        <div class="skills-categories">
+
+          <!-- الفئة 1: الواجهات الأمامية -->
+          <div class="skill-category-card">
+            <div class="cat-header">
+              <div class="cat-icon">🎨</div>
+              <h4>تطوير الواجهات (Front-End)</h4>
+            </div>
+            <div class="skill-tags-list">
+              <span class="tech-badge"><span class="tech-dot"></span>HTML5</span>
+              <span class="tech-badge"><span class="tech-dot"></span>CSS3</span>
+              <span class="tech-badge"><span class="tech-dot"></span>Tailwind CSS</span>
+              <span class="tech-badge"><span class="tech-dot"></span>JavaScript (ES6+)</span>
+              <span class="tech-badge"><span class="tech-dot"></span>TypeScript</span>
+              <span class="tech-badge"><span class="tech-dot"></span>React.js</span>
+              <span class="tech-badge"><span class="tech-dot"></span>React Native</span>
+            </div>
+          </div>
+
+          <!-- الفئة 2: الواجهات الخلفية وقواعد البيانات -->
+          <div class="skill-category-card">
+            <div class="cat-header">
+              <div class="cat-icon">🗄️</div>
+              <h4>الأنظمة الخلفية وقواعد البيانات</h4>
+            </div>
+            <div class="skill-tags-list">
+              <span class="tech-badge"><span class="tech-dot"></span>PHP</span>
+              <span class="tech-badge"><span class="tech-dot"></span>Laravel</span>
+              <span class="tech-badge"><span class="tech-dot"></span>Node.js</span>
+              <span class="tech-badge"><span class="tech-dot"></span>Express.js</span>
+              <span class="tech-badge"><span class="tech-dot"></span>MySQL / MariaDB</span>
+              <span class="tech-badge"><span class="tech-dot"></span>SQLite</span>
+              <span class="tech-badge"><span class="tech-dot"></span>Drizzle ORM</span>
+            </div>
+          </div>
+
+          <!-- الفئة 3: لغات برمجة وأدوات النشر -->
+          <div class="skill-category-card">
+            <div class="cat-header">
+              <div class="cat-icon">🛠️</div>
+              <h4>لغات برمجة وأدوات التطوير</h4>
+            </div>
+            <div class="skill-tags-list">
+              <span class="tech-badge"><span class="tech-dot"></span>Python</span>
+              <span class="tech-badge"><span class="tech-dot"></span>C++</span>
+              <span class="tech-badge"><span class="tech-dot"></span>C#</span>
+              <span class="tech-badge"><span class="tech-dot"></span>Git & GitHub</span>
+              <span class="tech-badge"><span class="tech-dot"></span>Firebase</span>
+              <span class="tech-badge"><span class="tech-dot"></span>Vercel & Render</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. تواصل معي ===== -->
+  <section id="contact">
+    <h2>ابدأ مشروعك الآن</h2>
+    <p class="sub">املأ البيانات التالية وسيتم تحويلك مباشرة لمحادثتي على واتساب</p>
+    <form onsubmit="sendToWhatsApp(event)">
+      <label for="clientName">الاسم الكريم</label>
+      <input type="text" id="clientName" placeholder="أدخل اسمك أو اسم شركتك" required>
+
+      <label for="clientContact">رقم الواتساب أو البريد الإلكتروني</label>
+      <input type="text" id="clientContact" placeholder="مثال: 09XXXXXXXX" required>
+
+      <label for="serviceType">نوع الخدمة المطلوبة</label>
+      <select id="serviceType">
+        <option value="تصميم موقع تعريفي / صفحة هبوط">تصميم موقع تعريفي / صفحة هبوط</option>
+        <option value="تطوير متجر إلكتروني / تطبيق ويب">تطوير متجر إلكتروني / تطبيق ويب</option>
+        <option value="نظام إدارة / نقاط بيع (POS)">نظام إدارة / نقاط بيع (POS)</option>
+        <option value="نظام إدارة مدرسي / جامعي متكامل">نظام إدارة مدرسي / جامعي متكامل</option>
+        <option value="تعديل أو تطوير موقع قائم">تعديل أو تطوير موقع قائم</option>
+        <option value="أخرى">أخرى</option>
+      </select>
+
+      <label for="projectDetails">تفاصيل المشروع</label>
+      <textarea id="projectDetails" placeholder="اشرح باختصار فكرة مشروعك أو المتطلبات الأساسية..." required></textarea>
+
+      <button class="btn" type="submit">إرسال الطلب عبر واتساب 💬</button>
+    </form>
+  </section>
+</main>
+
+<!-- ===== 7. الفوتر الاحترافي ===== -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-icon-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M9.5 10L7.5 12L9.5 14" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14.5 10L16.5 12L14.5 14" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13 9L11 15" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <b>محمد الطيب.dev</b>
+      <span class="sub-role">تطوير واجهات أمامية عصرية، أنظمة إدارة متكاملة، ومنصات ويب ذكية</span>
+    </div>
+
+    <div class="footer-links">
+      <a href="https://itwithmohamed.blogspot.com" target="_blank" class="footer-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        مدونتي التقنية
+      </a>
+      <a href="https://github.com/maltayab6969-netizen" target="_blank" class="footer-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+        </svg>
+        GitHub
+      </a>
+      <a href="#contact" class="footer-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        اطلب خدمة
+      </a>
+    </div>
+
+    <a href="https://wa.me/249924945238" target="_blank" class="footer-whatsapp-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>واتساب مباشر:</span>
+      <span dir="ltr">0924945238</span>
+    </a>
+
+    <div class="footer-bottom">
+      جميع الحقوق محفوظة © 2026 — محمد الطيب حمد
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('nav-list').classList.toggle('active');
+  }
+  function closeMenu() {
+    document.getElementById('nav-list').classList.remove('active');
+  }
+
+  function selectService(serviceName) {
+    const select = document.getElementById('serviceType');
+    select.value = serviceName;
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function sendToWhatsApp(event) {
+    event.preventDefault();
+    const name = document.getElementById('clientName').value.trim();
+    const contact = document.getElementById('clientContact').value.trim();
+    const service = document.getElementById('serviceType').value;
+    const details = document.getElementById('projectDetails').value.trim();
+
+    const phone = "249924945238";
+    const message = `مرحباً مهندس محمد، لدي طلب مشروع جديد:%0A%0A` +
+                    `*الاسم:* ${name}%0A` +
+                    `*التواصل:* ${contact}%0A` +
+                    `*الخدمة:* ${service}%0A` +
+                    `*التفاصيل:* ${details}`;
+
+    const url = `https://wa.me/${phone}?text=${message}`;
+    window.open(url, '_blank');
+  }
+</script>
+
+</body>
+</html>
